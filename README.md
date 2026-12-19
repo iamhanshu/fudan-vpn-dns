@@ -47,7 +47,6 @@ powershell -ExecutionPolicy Bypass -File .\fudan-vpn-dns.ps1 uninstall
 - 仅为 `fudan.edu.cn` 及其子域名配置 DNS，实际访问路由由 VPN 决定。
 - 每约 5 秒检测两台校园 DNS（`202.120.224.6`、`202.120.224.26`）的路由是否经过同一可识别的 VPN 接口；路由变化时主动验证 DNS，成功后每约 60 秒复查，失败后约 10 秒重试。不限制 VPN IP 地址段，也不保证区分所有 VPN。
 - Linux 需要 systemd、systemd-resolved（stub DNS）、iproute2、flock 和 dig；不覆盖已有接口 DNS/域名配置。由旧版设置的 default-route 属性不会主动重置，可在 VPN 重新连接后由客户端恢复。
-- Windows 新版使用 Program Files 下的受限目录；旧版 ProgramData 下的文件不会继续执行，也不会自动删除。异常禁用后台任务时可能需要重新运行卸载命令以清理规则。
 - 部分 VPN 驱动、路由策略、第三方 DNS 或浏览器加密 DNS 可能不兼容。
 
 本项目为非官方工具，与复旦大学及深信服无官方关联。
